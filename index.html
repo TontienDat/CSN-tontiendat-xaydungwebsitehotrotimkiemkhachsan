@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lưu trú Vĩnh Long – Hỗ trợ tìm kiếm khách sạn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,6 +29,12 @@
     <span class="pill">HỖ TRỢ TÌM KIẾM KHÁCH SẠN · TỈNH VĨNH LONG</span>
     <h1>CHỌN CHỖ NGHỈ <span>/ MIỀN SÔNG NƯỚC</span></h1>
     <p class="d">Danh bạ lưu trú đầy đủ của tỉnh Vĩnh Long mới, từ khách sạn 4 sao giữa phố đến homestay trong vườn dừa. Mỗi nơi đều có số điện thoại, Google Maps, chỉ đường và nút so sánh giá trên Google Hotels.</p>
+    <form class="hsearch" id="hsearch" autocomplete="off">
+      <label class="hs"><i><svg viewBox="0 0 24 24" class="ic"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><small>Điểm đến</small><input id="hq" placeholder="Bạn muốn ở đâu?"></span></label>
+      <label class="hs"><i><svg viewBox="0 0 24 24" class="ic"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></i><span><small>Vùng</small><select id="hreg"><option value="all">Cả tỉnh</option><option value="vl">Vĩnh Long</option><option value="bt">Bến Tre (cũ)</option><option value="tv">Trà Vinh (cũ)</option></select></span></label>
+      <label class="hs"><i><svg viewBox="0 0 24 24" class="ic"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.5 3.5 5.4"/></svg></i><span><small>Loại hình</small><select id="htype"><option value="all">Tất cả</option><option value="ks">Khách sạn</option><option value="rs">Resort</option><option value="hs">Homestay</option><option value="nn">Nhà nghỉ</option></select></span></label>
+      <button class="hgo" type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
     <div class="cta"><a class="btn peach" href="#ketqua">Tìm khách sạn</a><button class="btn outline" type="button" id="pickDate"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Chọn ngày lưu trú</button></div>
   </div>
   <div class="cap" id="cap"></div>
@@ -61,23 +67,33 @@
 <!-- ===== TÌM & DANH SÁCH ===== -->
 <section class="band" id="ketqua">
   <div class="wrap">
-    <form class="finder" id="sform" role="search">
-      <div class="fh"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><div><b>Tìm nơi lưu trú phù hợp</b><span>Dùng bộ lọc bên dưới để tìm nơi ở đúng nhu cầu của bạn</span></div></div>
+    <form class="finder" id="sform" role="search" autocomplete="off">
+      <div class="fh"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><div><b>Tìm nơi lưu trú phù hợp</b><span>Gõ tên khách sạn, đường, xã/phường hoặc điểm tham quan – gợi ý sẽ hiện ngay bên dưới</span></div></div>
+      <div class="sbig">
+        <div class="sbox" id="sbox">
+          <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Bạn muốn ở đâu? (vd: Hùng Vương, cù lao An Bình, Cồn Phụng, homestay…)" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+          <button class="sclear" id="qClear" type="button" aria-label="Xóa ô tìm kiếm">×</button>
+          <div class="sugg" id="sugg" role="listbox" hidden></div>
+        </div>
+        <button class="btn peach sgo" type="submit"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm kiếm</button>
+      </div>
+      <div class="quick"><span>Gợi ý nhanh:</span><div class="chips" id="quick"></div></div>
       <div class="fgrid2">
-        <label class="fld wide">Tìm kiếm<span class="inp"><svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Tên, đường, xã/phường… (vd: Hùng Vương, An Bình)"></span></label>
         <label class="fld">Nhận phòng<input id="d1" type="date"></label>
         <label class="fld">Trả phòng<input id="d2" type="date"></label>
         <label class="fld">Khách<select id="gs"><option>2 người lớn · 1 phòng</option><option>1 người lớn · 1 phòng</option><option>2 người lớn, 1 trẻ em · 1 phòng</option><option>4 người lớn · 2 phòng</option><option>Đoàn trên 6 người</option></select></label>
+        <label class="fld">Gần điểm tham quan<select id="fNear"></select></label>
         <label class="fld">Vùng<select id="fReg"></select></label>
         <label class="fld">Xã, phường<select id="fArea"></select></label>
         <label class="fld">Loại hình<select id="fType"></select></label>
         <label class="fld">Hạng sao<select id="fStar"></select></label>
-        <div class="fbtns"><button class="btn peach" type="submit"><svg viewBox="0 0 24 24" class="ic"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Tìm kiếm</button><button class="btn ghost" id="reset" type="button">Xóa bộ lọc</button></div>
       </div>
       <div class="frow2">
         <div class="cgroup"><span>Giá mỗi đêm</span><div class="chips" id="fPrice"></div></div>
         <div class="cgroup"><span>Tiện ích</span><div class="chips" id="fAm"></div></div>
       </div>
+      <div class="active" id="active" hidden></div>
     </form>
     <div class="bar"><p id="cnt"></p><div class="barr"><button class="chip" id="favOnly" type="button" aria-pressed="false">♥ Chỉ chỗ đã lưu</button><select id="sort" aria-label="Sắp xếp"><option value="hot">Nổi bật</option><option value="star">Hạng sao cao nhất</option><option value="pa">Giá thấp đến cao</option><option value="pd">Giá cao đến thấp</option><option value="nm">Tên A–Z</option></select></div></div>
     <div class="list" id="list"></div>
@@ -90,12 +106,14 @@
   <div class="wrap">
     <p class="kick2">Bản đồ</p>
     <h2>Bản đồ lưu trú toàn tỉnh</h2>
-    <p class="lead">Mỗi vòng tròn là một xã, phường, con số bên trong là số nơi lưu trú. Bấm vào để xem danh sách, rồi mở Google Maps để có vị trí chính xác và chỉ đường.</p>
+    <p class="lead">Bản đồ Google Maps thật. Chọn xã, phường rồi bấm vào một nơi lưu trú để xem đúng vị trí trên bản đồ.</p>
     <div class="mapw">
-      <div class="panel"><div class="fig"><svg id="map" role="img" aria-label="Sơ đồ vị trí nơi lưu trú"></svg></div>
-        <div class="leg"><span><i style="background:#2f9e85"></i>Vĩnh Long</span><span><i style="background:#7dbb4a"></i>Bến Tre (cũ)</span><span><i style="background:#e0a85a"></i>Trà Vinh (cũ)</span><span class="small">Sơ đồ minh họa, không đúng tỉ lệ</span></div></div>
-      <div class="panel selbox" id="sel"><h3>Chọn một khu trên bản đồ</h3><p class="small" style="margin:0">Mỗi vòng tròn là một xã, phường; con số là số nơi lưu trú ở đó.</p>
-        <a class="btn peach" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=kh%C3%A1ch%20s%E1%BA%A1n%20V%C4%A9nh%20Long">Xem khách sạn trên Google Maps</a>
+      <div class="panel gmw"><div class="gm"><iframe id="gmap" title="Bản đồ Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <p class="small" id="gmcap" style="margin:8px 4px 0">Bản đồ © Google · Đang hiển thị: khách sạn tỉnh Vĩnh Long</p></div>
+      <div class="panel selbox" id="sel"><h3>Xem nơi lưu trú trên bản đồ</h3>
+        <label class="fld">Chọn xã, phường<select id="mArea"></select></label>
+        <div class="sl" id="mList"></div>
+        <a class="btn peach" id="mOpen" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=kh%C3%A1ch%20s%E1%BA%A1n%20V%C4%A9nh%20Long">Mở lớn trên Google Maps</a>
         <a class="btn outline" target="_blank" rel="noopener" href="https://www.google.com/travel/search?q=kh%C3%A1ch%20s%E1%BA%A1n%20V%C4%A9nh%20Long">So sánh giá trên Google Hotels</a></div>
     </div>
   </div>
@@ -107,6 +125,7 @@
     <p class="kick2">Tham quan</p>
     <h2>Điểm đến gần nơi bạn ở</h2>
     <p class="lead">Những điểm tham quan nổi bật của ba vùng. Trong trang chi tiết mỗi khách sạn, bạn sẽ thấy khoảng cách ước tính đến các điểm này.</p>
+    <div class="snav"><button class="gbtn" id="sPrev" type="button" aria-label="Trước">←</button><button class="gbtn" id="sNext" type="button" aria-label="Sau">→</button></div>
     <div class="sights" id="sights"></div>
   </div>
 </section>
@@ -131,7 +150,8 @@
       <div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><b>Địa chỉ mới</b>Từ 1/7/2025, tỉnh dùng tên 124 xã, phường mới. Danh bạ này ghi địa chỉ theo tên mới; Google Maps có thể vẫn hiện tên cũ.</div>
     </div>
     <h3 class="foodh">Đặc sản nên thử</h3>
-    <div class="food"><span>Cá tai tượng chiên xù</span><span>Bánh tét lá cẩm</span><span>Kẹo dừa Bến Tre</span><span>Bánh xèo củ hũ dừa</span><span>Bánh canh Bến Có</span><span>Bún nước lèo</span><span>Bún suông</span><span>Cơm cà ri Ja</span></div>
+    <p class="lead c" style="text-align:center">Món ngon ba vùng Vĩnh Long, Bến Tre, Trà Vinh. Bấm vào một món để xem thêm ảnh và quán ăn trên Google.</p>
+    <div class="foods" id="food"></div>
   </div>
 </section>
 
